@@ -5,7 +5,7 @@ on:
     - cron: '17 21 * * *'
   push:
     branches: [main]
-    paths: ['index.html', 'roster.json', 'manifest.json', 'icon.svg', 'mega-item-ids.json', 'move-meta.json', 'learnsets.json', 'update_tournaments.py', '.github/workflows/daily.yml']
+    paths: ['index.html', 'roster.json', 'manifest.json', 'icon.svg', 'mega-item-ids.json', 'move-meta.json', 'learnsets.json', 'held-items.json', 'update_tournaments.py', '.github/workflows/daily.yml']
 permissions:
   contents: write
   pages: write
@@ -52,7 +52,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p site
-          cp index.html roster.json stats.json tournaments.json mega-item-ids.json move-meta.json learnsets.json move-ja.json item-ja.json ability-ja.json manifest.json icon.svg .nojekyll site/
+          cp index.html roster.json stats.json tournaments.json mega-item-ids.json move-meta.json learnsets.json held-items.json move-ja.json item-ja.json ability-ja.json manifest.json icon.svg .nojekyll site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
