@@ -5,7 +5,7 @@ on:
     - cron: '17 21 * * *'
   push:
     branches: [main]
-    paths: ['index.html', 'roster.json', 'manifest.json', 'icon.svg', '.github/workflows/daily.yml']
+    paths: ['index.html', 'roster.json', 'manifest.json', 'icon.svg', 'update_tournaments.py', '.github/workflows/daily.yml']
 permissions:
   contents: write
   pages: write
@@ -38,11 +38,13 @@ jobs:
           except Exception as e:
               print(f'::warning::Retaining previous valid data: {e}')
           PY
+      - name: Collect M-D tournament results
+        run: python3 update_tournaments.py
       - name: Commit updated snapshot
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add stats.json
+          git add stats.json tournaments.json
           if ! git diff --cached --quiet; then
             git commit -m 'Refresh M-D usage data'
             git push
@@ -50,7 +52,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p site
-          cp index.html roster.json stats.json move-ja.json item-ja.json ability-ja.json manifest.json icon.svg .nojekyll site/
+          cp index.html roster.json stats.json tournaments.json move-ja.json item-ja.json ability-ja.json manifest.json icon.svg .nojekyll site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
