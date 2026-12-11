@@ -4,7 +4,7 @@
 <section><h2>マイチーム <span id="count"></span></h2><div id="team" class="team"></div><div class="flex" style="margin-top:10px"><button id="clear">リセット</button><input id="teamName" placeholder="構築名"><button id="save" class="primary">保存</button></div><div class="flex" style="margin-top:8px"><select id="saved" style="flex:1"><option value="">保存した構築</option></select><button id="load">読込</button><button id="removeSaved">削除</button></div></section>
 <section><h2>ポケモンを追加</h2><input id="search" type="search" placeholder="例：ボスゴドラ、メガ、Heatran"><div class="flex" style="margin:8px 0"><select id="form"><option value="all">全形態</option><option value="normal">通常形態</option><option value="mega">メガ形態</option></select><select id="type"><option value="">全タイプ</option></select></div><div id="searchResults"></div></section>
 <section><h2>対策したい相手</h2><input id="threatSearch" type="search" placeholder="例：ヒードラン、レジエレキ"><div id="threats" class="flex" style="margin:8px 0"></div><div id="threatResults"></div></section>
-<section><h2>おすすめの仲間 <small>v1.3</small></h2><p class="muted">推薦・検索は同種を1枠にまとめ、別形態は「別形態を選ぶ」から追加できます。採用済みの種族は候補から除外します。</p><div class="flex"><select id="mode"><option value="balanced">総合推薦</option><option value="pair">同時採用重視</option><option value="tournament">大会実績重視</option><option value="synergy">戦術相性重視</option><option value="cover">タイプ補完重視</option><option value="usage">使用率順</option></select><select id="style"><option value="">戦術指定なし</option><option value="trickroom">トリックルーム</option><option value="tailwind">おいかぜ</option><option value="rain">雨</option><option value="sun">晴れ</option><option value="snow">雪</option><option value="sand">砂</option><option value="perishsong">ほろびのうた</option></select></div><details><summary>推薦の配分を調整</summary><label>同時採用 <output id="pairVal">30</output><input id="pairW" type="range" min="0" max="100" value="30"></label><label>大会実績 <output id="tourVal">20</output><input id="tourW" type="range" min="0" max="100" value="20"></label><label>戦術相性 <output id="synVal">25</output><input id="synW" type="range" min="0" max="100" value="25"></label><label>役割・タイプ補完 <output id="coverVal">15</output><input id="coverW" type="range" min="0" max="100" value="15"></label><label>使用率 <output id="usageVal">5</output><input id="usageW" type="range" min="0" max="100" value="5"></label><small>相対的な重み。未掲載の統計は「不明」と表示し、加点しません。候補ごとに重みを変えません。メガの使用率は種族合算使用率×対応メガストーンの採用率で推計。未掲載の石は不明扱い。勝率・技・同時採用は形態合算の場合があります。総合推薦では2体目以降のメガ候補やフィールド上書きに注意。複数メガ形態が合算された軸の同時採用データは信頼度を下げて加点します。</small></details><p class="muted" id="feedbackStatus"></p><button id="resetFeedback" style="font-size:12px">評価をリセット</button><div id="recommend"></div><button id="more" style="width:100%">さらに表示</button></section>
+<section><h2>おすすめの仲間 <small>v1.4</small></h2><div id="teamContext" style="border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0"></div><p class="muted">推薦・検索は同種を1枠にまとめ、別形態は「別形態を選ぶ」から追加できます。採用済みの種族は候補から除外します。</p><div class="flex"><select id="mode"><option value="balanced">総合推薦</option><option value="pair">同時採用重視</option><option value="tournament">大会実績重視</option><option value="synergy">戦術相性重視</option><option value="cover">タイプ補完重視</option><option value="usage">使用率順</option></select><select id="style"><option value="">戦術指定なし</option><option value="trickroom">トリックルーム</option><option value="tailwind">おいかぜ</option><option value="rain">雨</option><option value="sun">晴れ</option><option value="snow">雪</option><option value="sand">砂</option><option value="perishsong">ほろびのうた</option></select></div><details><summary>推薦の配分を調整</summary><label>同時採用 <output id="pairVal">30</output><input id="pairW" type="range" min="0" max="100" value="30"></label><label>大会実績 <output id="tourVal">20</output><input id="tourW" type="range" min="0" max="100" value="20"></label><label>戦術相性 <output id="synVal">25</output><input id="synW" type="range" min="0" max="100" value="25"></label><label>役割・タイプ補完 <output id="coverVal">15</output><input id="coverW" type="range" min="0" max="100" value="15"></label><label>使用率 <output id="usageVal">5</output><input id="usageW" type="range" min="0" max="100" value="5"></label><small>相対的な重み。2匹目以降は構築全体の弱点・役割補完を段階的に重視します。大会は完全一致を優先し、少ない場合は複数匹が一致する構築も参考にします。未掲載の統計は「不明」と表示し、加点しません。候補ごとに重みを変えません。メガの使用率は種族合算使用率×対応メガストーンの採用率で推計。未掲載の石は不明扱い。勝率・技・同時採用は形態合算の場合があります。総合推薦では2体目以降のメガ候補やフィールド上書きに注意。複数メガ形態が合算された軸の同時採用データは信頼度を下げて加点します。</small></details><p class="muted" id="feedbackStatus"></p><button id="resetFeedback" style="font-size:12px">評価をリセット</button><div id="recommend"></div><button id="more" style="width:100%">さらに表示</button></section>
 <section><h2>タイプ弱点分析</h2><div id="weakness" class="grid"></div><p class="muted">タイプのみの概算。特性、持ち物、技範囲、実際のダメージは未反映。</p></section>
 <section><h2>大会・詳細データ</h2><p>対戦使用率と大会結果は別の指標です。Limitless掲載の明示的なM-D・16人以上のオンライン大会の上位8位を集計します。<span id="tourStatus"></span></p><div id="tourExamples"></div><p><a href="https://metavgc.com/teams/featured/regulation-md" target="_blank" rel="noopener">MetaVGC M-D 大会構築</a> · <a href="https://www.pikalytics.com/team/gen9championsvgc2026regmd" target="_blank" rel="noopener">Pikalytics M-D チーム構築</a> · <a href="https://play.limitlesstcg.com/tournaments" target="_blank" rel="noopener">Limitless 大会一覧</a></p></section>
 <footer>データ: <a href="https://github.com/smogon/pokemon-showdown">Pokémon Showdown</a> / <a href="https://github.com/PokeAPI/pokeapi">PokeAPI</a> / <a href="https://github.com/eurekaffeine/pokemon-champions-scraper">Pokémon Champions Scraper</a>（Pikalytics由来）<br>非公式の個人用ツール。ルールはShowdown準拠の候補リストで、公式との完全照合は未実施。保存は端末内。画像はShowdownの通常スプライト。</footer></main><script>
@@ -34,7 +34,25 @@ function tags(p){return p.types.map(t=>'<span class="tag">'+esc(TYPES[t]||t)+'</
 function img(p){const s=p.name.toLowerCase().replace(/[^a-z0-9-]/g,'');return '<img loading="lazy" alt="" src="https://play.pokemonshowdown.com/sprites/gen5/'+esc(s)+'.png" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=\'https://play.pokemonshowdown.com/sprites/gen5/'+esc(base(p).name.toLowerCase().replace(/[^a-z0-9-]/g,''))+'.png\'}else{this.style.visibility=\'hidden\'}">'}
 // Directional P(candidate | selected). Missing from the published top list is unknown, not a measured zero.
 function pair(a,b){const x=row(a),y=row(b);if(!x||!y)return null;const q=x.top_teammates?.find(t=>t.id===y.dex_id);return typeof q?.usage==='number'?q.usage:null}
-function cover(p){if(!team.length)return null;let score=0,max=0;for(const t of Object.keys(TYPES)){let w=team.filter(x=>mult(t,x.types)>1).length;let r=team.filter(x=>mult(t,x.types)<1).length;let d=mult(t,p.types);if(w){max+=w;if(d<1)score+=w*(r?0.35:1);if(d>1)score-=w*.6}}return max?Math.max(0,Math.min(1,score/max)):0}
+// Marginal improvement of the full team, including new weaknesses.
+function defensiveProfile(members){
+ return Object.fromEntries(Object.keys(TYPES).map(t=>{
+  const ds=members.map(x=>mult(t,x.types)),weak=ds.filter(d=>d>1).length,resist=ds.filter(d=>d<1).length,sev=ds.reduce((n,d)=>n+(d>=4?1.6:d>1?1:0),0);
+  return [t,{weak,resist,risk:Math.max(0,sev-.8*resist)}]
+ }));
+}
+function coverage(p){
+ if(!team.length)return {score:null,why:[]};
+ const before=defensiveProfile(team),after=defensiveProfile([...team,p]);let gain=0,loss=0,why=[];
+ for(const t of Object.keys(TYPES)){
+  const d=before[t].risk-after[t].risk;
+  if(d>0){gain+=d;if(before[t].weak&&mult(t,p.types)<1)why.push({n:d,label:TYPES[t]+'の弱点を補完'})}
+  if(d<0)loss-=d;
+ }
+ why.sort((a,b)=>b.n-a.n);
+ return {score:Math.max(0,Math.min(1,.45+(gain-.75*loss)/(2+Object.values(before).reduce((n,x)=>n+x.risk,0)*.35))),why:why.slice(0,3).map(x=>x.label),gain,loss};
+}
+function cover(p){return coverage(p).score}
 function threatScore(p){if(!threats.length)return null;return threats.reduce((n,t)=>{let off=Math.max(...p.types.map(k=>mult(k,t.types))),def=Math.max(...t.types.map(k=>mult(k,p.types)));return n+(off>=2?.6:off>=1?.25:0)+(def<=.5?.4:def<=1?.2:0)},0)/threats.length}
 const styleMap={trickroom:[433,0],tailwind:[366],rain:[240],sun:[241],snow:[881],sand:[201],perishsong:[195]};const styleAb={rain:['Drizzle','Swift Swim'],sun:['Drought','Chlorophyll'],snow:['Snow Warning','Slush Rush'],sand:['Sand Stream','Sand Rush']};
 function strategy(p){let k=$('style').value;if(!k)return null;let s=row(p),match=s?.top_moves?.find(x=>styleMap[k].includes(x.id));let a=styleAb[k]?.some(x=>p.abilities.includes(x));if(k==='trickroom'&&p.stats.spe<=60)return Math.max(match?.usage||0,.45);return a?1:match?.usage??null}
@@ -48,7 +66,7 @@ function moveRate(p,ids){return Math.max(0,...(row(p)?.top_moves||[]).filter(m=>
 const has=(p,ab)=>p.abilities.some(a=>ab.includes(a));
 const weather=p=>has(p,['Drizzle','Primordial Sea'])?'rain':has(p,['Drought','Desolate Land'])?'sun':has(p,['Snow Warning'])?'snow':has(p,['Sand Stream'])?'sand':'';
 function tactics(p){
- let why=[],s=0;const add=(n,t)=>{s+=n;why.push(t)};
+ let why=[],s=0;const bonuses=new Map();const add=(n,t)=>{const old=bonuses.get(t)||0;if(n>old){s+=n-old;bonuses.set(t,n)}why.push(t)};
  for(const a of team){
   if((a.id==='dondozo'&&p.base==='Tatsugiri'&&has(p,['Commander']))||(p.id==='dondozo'&&a.base==='Tatsugiri'&&has(a,['Commander'])))add(1,'しれいとう合体');
   if((terrain(a)==='Electric Surge'&&has(p,['Surge Surfer']))||(terrain(p)==='Electric Surge'&&has(a,['Surge Surfer'])))add(.85,'エレキフィールド＋サーフテール');
@@ -61,9 +79,9 @@ function tactics(p){
  }
  const core=s;
  if(team.length){
-  if(!team.some(a=>moveRate(a,roles.fake)>.35)&&moveRate(p,roles.fake)>.35)add(.2,'ねこだまし');
-  if(!team.some(a=>moveRate(a,roles.speed)>.25)&&moveRate(p,roles.speed)>.25)add(.25,'S操作');
-  if(!team.some(a=>has(a,['Intimidate']))&&has(p,['Intimidate']))add(.18,'いかく候補');
+  if(!team.some(a=>moveRate(a,roles.fake)>.35)&&moveRate(p,roles.fake)>.35)add(.2,'不足するねこだまし');
+  if(!team.some(a=>moveRate(a,roles.speed)>.25)&&moveRate(p,roles.speed)>.25)add(.25,'不足するS操作');
+  if(!team.some(a=>has(a,['Intimidate']))&&has(p,['Intimidate']))add(.18,'不足するいかく候補');
   if(!team.some(a=>moveRate(a,roles.redirect)>.3)&&moveRate(p,roles.redirect)>.3)add(.18,'このゆび・いかりのこな');
   if(!team.some(a=>moveRate(a,roles.guard)>.3)&&moveRate(p,roles.guard)>.3)add(.12,'ガード技');
   if(team.every(a=>a.stats.atk>=a.stats.spa)&&p.stats.spa>p.stats.atk+20)add(.17,'特殊火力候補');
@@ -71,33 +89,52 @@ function tactics(p){
  }
  // Generic role coverage from a rarely observed set is weaker evidence than a specific synergy.
  s=core+(s-core)*(.20+.80*Math.min(1,Math.sqrt((row(p)?.usage_rate||0)/.08)));
+ if(team.length>=3&&team.filter(a=>a.types.some(t=>p.types.includes(t))).length>=Math.ceil(team.length/2)){s-=.15;why.push('タイプ重複に注意')}
  if(terrainConflict(p)){s-=.45;why.push('フィールド競合')}
  if(weather(p)&&team.some(a=>weather(a)&&weather(a)!==weather(p))){s-=.35;why.push('天候競合')}
  return {score:Math.max(0,Math.min(1,s)),why:[...new Set(why)]};
 }
+// Nearest tournament teams: exact matches preferred; partial matches downweighted.
+let tourCache={key:null,rows:[],total:0,exact:0,best:0};
+function tournamentContext(){
+ const key=team.map(a=>a.id).sort().join('+');
+ if(tourCache.key===key)return tourCache;
+ const n=team.length,all=tournaments.teams||[],matched=all.map(t=>({t,k:team.filter(a=>t.ids.includes(a.id)).length}));
+ const exact=matched.filter(x=>x.k===n).length,best=Math.max(0,...matched.map(x=>x.k));
+ const min=n===0?0:exact>=8?n:Math.max(1,best-1,n>=3?2:1);
+ const rows=matched.filter(x=>x.k>=min).map(x=>({...x,w:(x.t.place===1?1.5:1)*(n?Math.pow(x.k/n,3):1)}));
+ return tourCache={key,rows,total:rows.reduce((s,x)=>s+x.w,0),exact,best};
+}
 function eventEvidence(p){
- const all=tournaments.teams||[],matching=all.filter(t=>team.every(a=>t.ids.includes(a.id))),hits=matching.filter(t=>t.ids.includes(p.id));
- if(!matching.length)return {score:null,hits:0,sample:0,events:0};
- const n=matching.length,weighted=matching.reduce((s,t)=>s+(t.place===1?1.5:1),0),hit=hits.reduce((s,t)=>s+(t.place===1?1.5:1),0);
- return {score:hit/weighted*n/(n+5),hits:hits.length,sample:n,events:new Set(hits.map(t=>t.event)).size};
+ const c=tournamentContext(),hits=c.rows.filter(x=>x.t.ids.includes(p.id)),exactHits=hits.filter(x=>x.k===team.length).length;
+ if(!c.total)return {score:null,hits:0,sample:0,events:0,exactHits:0,exactSample:c.exact,best:c.best};
+ const w=hits.reduce((s,x)=>s+x.w,0),score=w/c.total*c.total/(c.total+3);
+ return {score,hits:hits.length,sample:c.rows.length,events:new Set(hits.map(x=>x.t.event)).size,exactHits,exactSample:c.exact,best:c.best};
 }
 const feedbackKey=p=>team.map(a=>a.id).sort().join('+')+'|'+p.id;
 function preference(p){const exact=feedback[feedbackKey(p)];if(exact)return exact.vote;const votes=team.map(a=>feedback[a.id+'|'+p.id]?.vote||0).filter(Boolean);return votes.length?votes.reduce((a,b)=>a+b,0)/votes.length:0}
 function rank(p){
  let s=row(p),anchors=team.filter(x=>row(x)?.top_teammates?.length),pairs=anchors.map(x=>pair(x,p)),observed=pairs.filter(x=>x!==null);
  let a=observed.length?observed.reduce((n,x)=>n+x,0)/observed.length:null,b=cover(p),c=formUsage(p).value===null?null:Math.sqrt(formUsage(p).value),ts=threatScore(p),st=strategy(p);
- let mode=$('mode').value,w=mode==='pair'?[1,0,0,0,0]:mode==='cover'?[0,1,0,0,0]:mode==='usage'?[0,0,1,0,0]:mode==='tournament'?[0,0,0,1,0]:mode==='synergy'?[0,0,0,0,1]:[+$('pairW').value,+$('coverW').value,+$('usageW').value,+$('tourW').value,+$('synW').value];const ev=eventEvidence(p),syn=tactics(p),pref=preference(p);
+ let mode=$('mode').value,w=mode==='pair'?[1,0,0,0,0]:mode==='cover'?[0,1,0,0,0]:mode==='usage'?[0,0,1,0,0]:mode==='tournament'?[0,0,0,1,0]:mode==='synergy'?[0,0,0,0,1]:[+$('pairW').value,+$('coverW').value,+$('usageW').value,+$('tourW').value,+$('synW').value];const ev=eventEvidence(p),syn=tactics(p),pref=preference(p),cv=coverage(p);
+ // Gradually shift from partner statistics to the marginal value of adding a new member.
+ if(mode==='balanced'&&team.length>1){const stage=Math.min(1,(team.length-1)/3);w[0]*=1-.60*stage;w[1]*=1+1.6*stage;w[4]*=1+.65*stage;}
+ // Every selected member contributes; reward breadth, never just a single strong pair.
+ const pairValues=anchors.map((x,i)=>(pairs[i]??0)*(ambiguousMega(x)?.5:1));
+ const pairMean=pairValues.length?pairValues.reduce((n,x)=>n+x,0)/pairValues.length:0;
+ const pairBreadth=anchors.length?observed.length/anchors.length:0;
+ const pairScore=pairMean*(team.length>1?.55+.45*pairBreadth:1);
  // Denominator is shared by all candidates. Missing evidence adds no points, but is not reported as 0%.
- let terms=[[anchors.length?pairs.reduce((n,x,i)=>n+(x??0)*(ambiguousMega(anchors[i])?.5:1),0)/anchors.length:0,anchors.length?w[0]:0],[b??0,team.length?w[1]:0],[c??0,w[2]],[ev.score??0,ev.sample?w[3]:0],[syn.score,team.length?w[4]:0]];
+ let terms=[[pairScore,anchors.length?w[0]:0],[b??0,team.length?w[1]:0],[c??0,w[2]],[ev.score??0,ev.sample?w[3]:0],[syn.score,team.length?w[4]:0]];
  if(mode==='balanced'){if(threats.length)terms.push([ts??0,35]);if($('style').value)terms.push([st??0,15])}
  let den=terms.reduce((n,[v,w])=>n+w,0),score=den?terms.reduce((n,[v,w])=>n+v*w,0)/den:0;
  if(mode==='balanced'&&mega(p)&&team.some(mega))score*=.85;
  if(mode==='balanced'&&terrainConflict(p))score*=.70;
  if(mode==='balanced'&&team.length){const evidence=Math.max(Math.min(1,Math.sqrt((formUsage(p).value||0)/.02)),Math.min(1,(ev.hits||0)/3));const specific=syn.why.some(x=>/合体|フィールド＋|ライジング|＋特性|＋エレクトロ|＋ほろび|＋低速/.test(x));score*=specific?1:(.55+.45*evidence);score=Math.max(0,Math.min(1,score+pref*.15));}
- return {p,a,b,c,ts,st,score,ev,syn,pref,known:den>0,pairCount:observed.length,anchorCount:anchors.length,terrainClash:terrainConflict(p),combined:anchors.some(ambiguousMega)}
+ return {p,a,b,c,ts,st,score,ev,syn,pref,cv,known:den>0,pairCount:observed.length,anchorCount:anchors.length,terrainClash:terrainConflict(p),combined:anchors.some(ambiguousMega)}
 }
 function details(p){let s=row(p);if(!s)return '<small>統計未収録。種族値・タイプから検討。</small>';const list=(a,map)=> (a||[]).slice(0,6).map(x=>esc(map[x.id]||('ID '+x.id))+' '+pct(x.usage)).join(' / ')||'—';return '<details><summary>型・種族値を見る</summary><small>技：'+list(s.top_moves,moves)+'<br>持ち物：'+list(s.top_items,items)+'<br>特性：'+list(s.top_abilities,abilities)+'<br>H/A/B/C/D/S：'+['hp','atk','def','spa','spd','spe'].map(k=>p.stats[k]??'—').join('/')+'<br>形態合算の統計を表示する場合あり。'+(mega(p)?' メガの技・持ち物は個別未分離。':'')+'</small></details>'}
-function entry(p,opts={}){let s=row(p),r=opts.rank;let why=[];if(r){if(r.a!==null)why.push('同時採用 '+pct(r.a)+'（'+r.pairCount+'/'+r.anchorCount+'軸・掲載分）');else if(r.anchorCount)why.push('同時採用：上位表未掲載');if(r.b!==null)why.push('補完 '+Math.round(r.b*100));if(r.combined&&r.a!==null)why.push('軸のメガ形態合算');if(r.terrainClash)why.push('注意：フィールド上書き');if(r.ts!==null)why.push('タイプ対策 '+Math.round(r.ts*100));if(r.st!==null)why.push('戦術 '+Math.round(r.st*100));if(r.ev.sample)why.push('大会 '+r.ev.hits+'/'+r.ev.sample+'構築（'+r.ev.events+'大会）');if(r.syn.why.length)why.push(...r.syn.why);if(r.pref)why.push(r.pref>0?'好み加点':'好み減点');if(feedback[feedbackKey(p)]?.reason)why.push('評価理由：'+feedback[feedbackKey(p)].reason)}return '<div class="entry">'+img(p)+'<div class="info"><strong>'+esc(p.jp)+'</strong> '+tags(p)+'<br><small>'+esc(usageLine(p))+'</small>'+(r?'<div class="bar"><i style="width:'+Math.round(r.score*100)+'%"></i></div><small>'+esc(why.join(' · ')||'使用率・相性の参考値')+'</small>':'')+(opts.threat?'':details(p))+(r&&team.length?'<div class="flex" style="margin-top:6px"><button data-action="like" data-id="'+p.id+'" aria-pressed="'+(feedback[feedbackKey(p)]?.vote===1)+'" style="font-size:12px;padding:5px 8px">'+(feedback[feedbackKey(p)]?.vote===1?'✓ ':'')+'あり</button><button data-action="dislike" data-id="'+p.id+'" aria-pressed="'+(feedback[feedbackKey(p)]?.vote===-1)+'" style="font-size:12px;padding:5px 8px">'+(feedback[feedbackKey(p)]?.vote===-1?'✓ ':'')+'なし</button></div>':'')+'</div><button data-action="'+(opts.threat?'threat':'add')+'" data-id="'+esc(p.id)+'" '+(!opts.threat&&(!eligible(p)||team.length>=6)?'disabled':'')+'>'+ (opts.threat?'対策':'＋')+'</button></div>'}
+function entry(p,opts={}){let s=row(p),r=opts.rank;let why=[];if(r){if(r.a!==null)why.push('同時採用 '+pct(r.a)+'（'+r.pairCount+'/'+r.anchorCount+'軸・掲載分）');else if(r.anchorCount)why.push('同時採用：上位表未掲載');if(r.b!==null){why.push('全体補完 '+Math.round(r.b*100));why.push(...r.cv.why);if(r.cv.loss>r.cv.gain)why.push('注意：新たな弱点が増える')}if(r.combined&&r.a!==null)why.push('軸のメガ形態合算');if(r.terrainClash)why.push('注意：フィールド上書き');if(r.ts!==null)why.push('タイプ対策 '+Math.round(r.ts*100));if(r.st!==null)why.push('戦術 '+Math.round(r.st*100));if(r.ev.sample)why.push('大会：全員一致 '+r.ev.exactHits+'/'+r.ev.exactSample+'件、参考 '+r.ev.hits+'/'+r.ev.sample+'件');if(r.syn.why.length)why.push(...r.syn.why);if(r.pref)why.push(r.pref>0?'好み加点':'好み減点');if(feedback[feedbackKey(p)]?.reason)why.push('評価理由：'+feedback[feedbackKey(p)].reason)}return '<div class="entry">'+img(p)+'<div class="info"><strong>'+esc(p.jp)+'</strong> '+tags(p)+'<br><small>'+esc(usageLine(p))+'</small>'+(r?'<div class="bar"><i style="width:'+Math.round(r.score*100)+'%"></i></div><small>'+esc(why.join(' · ')||'使用率・相性の参考値')+'</small>':'')+(opts.threat?'':details(p))+(r&&team.length?'<div class="flex" style="margin-top:6px"><button data-action="like" data-id="'+p.id+'" aria-pressed="'+(feedback[feedbackKey(p)]?.vote===1)+'" style="font-size:12px;padding:5px 8px">'+(feedback[feedbackKey(p)]?.vote===1?'✓ ':'')+'あり</button><button data-action="dislike" data-id="'+p.id+'" aria-pressed="'+(feedback[feedbackKey(p)]?.vote===-1)+'" style="font-size:12px;padding:5px 8px">'+(feedback[feedbackKey(p)]?.vote===-1?'✓ ':'')+'なし</button></div>':'')+'</div><button data-action="'+(opts.threat?'threat':'add')+'" data-id="'+esc(p.id)+'" '+(!opts.threat&&(!eligible(p)||team.length>=6)?'disabled':'')+'>'+ (opts.threat?'対策':'＋')+'</button></div>'}
 function filtered(q){q=norm(q);return all.filter(p=>!p.battleOnly&&(!q||norm(p.jp).includes(q)||norm(p.name).includes(q)))}
 function renderSearch(){let q=$('search').value,form=$('form').value,type=$('type').value;let list=filtered(q).filter(p=>eligible(p)&&(form==='all'||(form==='mega')===mega(p))&&(!type||p.types.includes(type)));list.sort((a,b)=>(formUsage(b).value??-1)-(formUsage(a).value??-1));let groups=new Map();for(const p of list){if(!groups.has(p.num))groups.set(p.num,[]);groups.get(p.num).push(p)}$('searchResults').innerHTML='<small>'+groups.size+'種族（先頭40件・採用済み種族は除外）</small>'+[...groups.values()].slice(0,40).map(ps=>groupEntry(ps[0],ps)).join('')}
 function groupEntry(p,forms,opts={}){
@@ -105,7 +142,15 @@ function groupEntry(p,forms,opts={}){
  return entry(p,opts)+(alternatives.length?'<details class="forms"><summary>別形態を選ぶ（'+alternatives.length+'）</summary>'+alternatives.map(x=>'<div class="flex form-option"><span style="flex:1">'+esc(x.jp)+'<br><small>'+esc(usageLine(x))+'</small></span><button data-action="add" data-id="'+esc(x.id)+'" '+(team.length>=6?'disabled':'')+'>＋</button></div>').join('')+'</details>':'');
 }
 function renderThreat(){let q=$('threatSearch').value;$('threats').innerHTML=threats.map(p=>'<button data-action="unthreat" data-id="'+p.id+'">'+esc(p.jp)+' ×</button>').join('');$('threatResults').innerHTML=q?filtered(q).slice(0,6).map(p=>entry(p,{threat:true})).join(''):''}
-function render(){ $('count').textContent=team.length+'/6';$('team').innerHTML=Array.from({length:6},(_,i)=>{let p=team[i];return '<div class="slot">'+(p?img(p)+'<br>'+esc(p.jp)+'<br><button data-action="del" data-id="'+p.id+'">外す</button>':'<span class="muted">＋<br>空き枠</span>')+'</div>'}).join('');let list=all.filter(eligible).map(rank).sort((a,b)=>b.score-a.score||(formUsage(b.p).value??-1)-(formUsage(a.p).value??-1)||Number(mega(a.p))-Number(mega(b.p)));const seen=new Set();list=list.filter(r=>{if(seen.has(r.p.num))return false;seen.add(r.p.num);return true});$('recommend').innerHTML=team.length===6?'<p>6匹完成！ 弱点分析をチェック。</p>':list.slice(0,limit).map(r=>groupEntry(r.p,all.filter(p=>p.num===r.p.num&&eligible(p)).sort((a,b)=>(formUsage(b).value??-1)-(formUsage(a).value??-1)),{rank:r})).join('');$('more').hidden=team.length===6||list.length<=limit;$('weakness').innerHTML=team.length?Object.keys(TYPES).map(t=>{let w=team.filter(p=>mult(t,p.types)>1).length,r=team.filter(p=>mult(t,p.types)<1).length;return '<div class="'+(w>=2&&r===0?'weak':'')+'">'+TYPES[t]+'<br><small>弱 '+w+' / 耐 '+r+'</small></div>'}).join(''):'<small>チームを追加してください</small>';renderSearch();renderThreat();$('feedbackStatus').textContent='推薦への評価 '+Object.keys(feedback).length+'件（端末内保存・総合推薦に反映）';renderTours();for(const k of ['pair','cover','usage','tour','syn'])$(k+'Val').textContent=$(k+'W').value;}
+function renderTeamContext(){
+ const n=team.length;
+ if(!n){$('teamContext').innerHTML='<small>軸を追加するとチーム全体を分析します。</small>';return}
+ const gaps=Object.entries(defensiveProfile(team)).filter(([t,v])=>v.risk>.5).sort((a,b)=>b[1].risk-a[1].risk).slice(0,4).map(([t,v])=>TYPES[t]+'（弱点'+v.weak+'・耐性'+v.resist+'）');
+ const missing=[];if(!team.some(a=>moveRate(a,roles.speed)>.25))missing.push('S操作');if(!team.some(a=>moveRate(a,roles.fake)>.35))missing.push('ねこだまし');if(!team.some(a=>has(a,['Intimidate'])))missing.push('いかく');if(!team.some(a=>moveRate(a,roles.redirect)>.3))missing.push('攻撃誘導');if(team.every(a=>a.stats.atk>=a.stats.spa))missing.push('特殊火力');else if(team.every(a=>a.stats.spa>=a.stats.atk))missing.push('物理火力');
+ const tc=tournamentContext();
+ $('teamContext').innerHTML='<strong>'+n+'匹全体を分析中</strong><br><small>'+team.map(a=>esc(a.jp)).join(' / ')+'</small><p style="margin:6px 0">優先して補う弱点：'+esc(gaps.join('、')||'目立つ偏りなし')+'<br>不足役割候補：'+esc(missing.join('、')||'主要役割を確認済み')+'<br><small>大会：全員一致 '+tc.exact+'件'+(tc.rows.length>tc.exact?'・部分一致含め '+tc.rows.length+'件':'')+'</small></p>';
+}
+function render(){ renderTeamContext(); $('count').textContent=team.length+'/6';$('team').innerHTML=Array.from({length:6},(_,i)=>{let p=team[i];return '<div class="slot">'+(p?img(p)+'<br>'+esc(p.jp)+'<br><button data-action="del" data-id="'+p.id+'">外す</button>':'<span class="muted">＋<br>空き枠</span>')+'</div>'}).join('');let list=all.filter(eligible).map(rank).sort((a,b)=>b.score-a.score||(formUsage(b.p).value??-1)-(formUsage(a.p).value??-1)||Number(mega(a.p))-Number(mega(b.p)));const seen=new Set();list=list.filter(r=>{if(seen.has(r.p.num))return false;seen.add(r.p.num);return true});$('recommend').innerHTML=team.length===6?'<p>6匹完成！ 弱点分析をチェック。</p>':list.slice(0,limit).map(r=>groupEntry(r.p,all.filter(p=>p.num===r.p.num&&eligible(p)).sort((a,b)=>(formUsage(b).value??-1)-(formUsage(a).value??-1)),{rank:r})).join('');$('more').hidden=team.length===6||list.length<=limit;$('weakness').innerHTML=team.length?Object.keys(TYPES).map(t=>{let w=team.filter(p=>mult(t,p.types)>1).length,r=team.filter(p=>mult(t,p.types)<1).length;return '<div class="'+(w>=2&&r===0?'weak':'')+'">'+TYPES[t]+'<br><small>弱 '+w+' / 耐 '+r+'</small></div>'}).join(''):'<small>チームを追加してください</small>';renderSearch();renderThreat();$('feedbackStatus').textContent='推薦への評価 '+Object.keys(feedback).length+'件（端末内保存・総合推薦に反映）';renderTours();for(const k of ['pair','cover','usage','tour','syn'])$(k+'Val').textContent=$(k+'W').value;}
 function renderTours(){
  const ts=tournaments.teams||[],es=tournaments.events||[],hits=ts.filter(t=>team.every(a=>t.ids.includes(a.id)));
  $('tourStatus').textContent=ts.length?' '+es.length+'大会・'+ts.length+'構築（'+(tournaments.updated_at||'').slice(0,10)+'）':' 大会データ未取得。大会点は推薦計算から除外しています。';
