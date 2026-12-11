@@ -66,16 +66,19 @@ function moveRate(p,ids){return Math.max(0,...(row(p)?.top_moves||[]).filter(m=>
 const has=(p,ab)=>p.abilities.some(a=>ab.includes(a));
 const weather=p=>has(p,['Drizzle','Primordial Sea'])?'rain':has(p,['Drought','Desolate Land'])?'sun':has(p,['Snow Warning'])?'snow':has(p,['Sand Stream'])?'sand':'';
 function tactics(p){
+ const duplicateWeather=!!weather(p)&&team.some(a=>weather(a)===weather(p));
+ const duplicateTerrain=!!terrain(p)&&team.some(a=>terrain(a)===terrain(p));
+ const wantsTR=$('style').value==='trickroom'||(!$('style').value&&team.some(a=>moveRate(a,[433])>.50)&&team.filter(a=>a.stats.spe<=75).length>=Math.ceil(team.length/2));
  let why=[],s=0;const bonuses=new Map();const add=(n,t)=>{const old=bonuses.get(t)||0;if(n>old){s+=n-old;bonuses.set(t,n)}why.push(t)};
  for(const a of team){
   if((a.id==='dondozo'&&p.base==='Tatsugiri'&&has(p,['Commander']))||(p.id==='dondozo'&&a.base==='Tatsugiri'&&has(a,['Commander'])))add(1,'しれいとう合体');
-  if((terrain(a)==='Electric Surge'&&has(p,['Surge Surfer']))||(terrain(p)==='Electric Surge'&&has(a,['Surge Surfer'])))add(.85,'エレキフィールド＋サーフテール');
+  if(!duplicateTerrain&&((terrain(a)==='Electric Surge'&&has(p,['Surge Surfer']))||(terrain(p)==='Electric Surge'&&has(a,['Surge Surfer']))))add(.85,'エレキフィールド＋サーフテール');
   if((terrain(a)==='Electric Surge'&&p.types.includes('Electric')&&!p.types.includes('Flying')&&!has(p,['Levitate']))||(terrain(p)==='Electric Surge'&&a.types.includes('Electric')&&!a.types.includes('Flying')&&!has(a,['Levitate'])))add(.16,'電気火力支援候補');
   if((terrain(a)==='Electric Surge'&&moveRate(p,[804])>.2)||(terrain(p)==='Electric Surge'&&moveRate(a,[804])>.2))add(.55,'ライジングボルト候補');
-  for(const [w,ab,label] of [['rain',['Swift Swim','Rain Dish','Hydration','Dry Skin'],'雨'],['sun',['Chlorophyll','Solar Power','Flower Gift'],'晴れ'],['snow',['Slush Rush','Ice Body','Snow Cloak'],'雪'],['sand',['Sand Rush','Sand Force','Sand Veil'],'砂']])if((weather(a)===w&&has(p,ab))||(weather(p)===w&&has(a,ab)))add(.7,label+'＋特性');
-  if((weather(a)==='rain'&&has(p,['Stamina'])&&p.id==='archaludon')||(weather(p)==='rain'&&a.id==='archaludon'))add(.7,'雨＋エレクトロビーム');
+  for(const [w,ab,label] of [['rain',['Swift Swim','Rain Dish','Hydration','Dry Skin'],'雨'],['sun',['Chlorophyll','Solar Power','Flower Gift'],'晴れ'],['snow',['Slush Rush','Ice Body','Snow Cloak'],'雪'],['sand',['Sand Rush','Sand Force','Sand Veil'],'砂']])if(!duplicateWeather&&((weather(a)===w&&has(p,ab))||(weather(p)===w&&has(a,ab))))add(.7,label+'＋特性');
+  if(!duplicateWeather&&((weather(a)==='rain'&&p.id==='archaludon')||(weather(p)==='rain'&&a.id==='archaludon')))add(.7,'雨＋エレクトロビーム');
   if((has(a,['Shadow Tag'])&&moveRate(p,[195])>.15)||(has(p,['Shadow Tag'])&&moveRate(a,[195])>.15))add(.8,'かげふみ＋ほろび');
-  if((moveRate(a,[433])>.2&&p.stats.spe<=65)||(moveRate(p,[433])>.2&&a.stats.spe<=65))add(.45,'トリル＋低速');
+  if(wantsTR&&((moveRate(a,[433])>.2&&p.stats.spe<=65)||(moveRate(p,[433])>.2&&a.stats.spe<=65)))add(.45,'トリル＋低速');
  }
  const core=s;
  if(team.length){
@@ -90,9 +93,11 @@ function tactics(p){
  // Generic role coverage from a rarely observed set is weaker evidence than a specific synergy.
  s=core+(s-core)*(.20+.80*Math.min(1,Math.sqrt((row(p)?.usage_rate||0)/.08)));
  if(team.length>=3&&team.filter(a=>a.types.some(t=>p.types.includes(t))).length>=Math.ceil(team.length/2)){s-=.15;why.push('タイプ重複に注意')}
+ if(duplicateWeather){s-=.2;why.push('天候始動役の重複に注意')}
+ if(duplicateTerrain){s-=.2;why.push('フィールド始動役の重複に注意')}
  if(terrainConflict(p)){s-=.45;why.push('フィールド競合')}
  if(weather(p)&&team.some(a=>weather(a)&&weather(a)!==weather(p))){s-=.35;why.push('天候競合')}
- return {score:Math.max(0,Math.min(1,s)),why:[...new Set(why)]};
+ return {score:Math.max(0,Math.min(1,s)),why:[...new Set(why)].sort()};
 }
 // Nearest tournament teams: exact matches preferred; partial matches downweighted.
 let tourCache={key:null,rows:[],total:0,exact:0,best:0};
@@ -115,8 +120,8 @@ const feedbackKey=p=>team.map(a=>a.id).sort().join('+')+'|'+p.id;
 function preference(p){const exact=feedback[feedbackKey(p)];if(exact)return exact.vote;const votes=team.map(a=>feedback[a.id+'|'+p.id]?.vote||0).filter(Boolean);return votes.length?votes.reduce((a,b)=>a+b,0)/votes.length:0}
 function rank(p){
  let s=row(p),anchors=team.filter(x=>row(x)?.top_teammates?.length),pairs=anchors.map(x=>pair(x,p)),observed=pairs.filter(x=>x!==null);
- let a=observed.length?observed.reduce((n,x)=>n+x,0)/observed.length:null,b=cover(p),c=formUsage(p).value===null?null:Math.sqrt(formUsage(p).value),ts=threatScore(p),st=strategy(p);
- let mode=$('mode').value,w=mode==='pair'?[1,0,0,0,0]:mode==='cover'?[0,1,0,0,0]:mode==='usage'?[0,0,1,0,0]:mode==='tournament'?[0,0,0,1,0]:mode==='synergy'?[0,0,0,0,1]:[+$('pairW').value,+$('coverW').value,+$('usageW').value,+$('tourW').value,+$('synW').value];const ev=eventEvidence(p),syn=tactics(p),pref=preference(p),cv=coverage(p);
+ let a=observed.length?observed.reduce((n,x)=>n+x,0)/observed.length:null,c=formUsage(p).value===null?null:Math.sqrt(formUsage(p).value),ts=threatScore(p),st=strategy(p);const cv=coverage(p),b=cv.score;
+ let mode=$('mode').value,w=mode==='pair'?[1,0,0,0,0]:mode==='cover'?[0,1,0,0,0]:mode==='usage'?[0,0,1,0,0]:mode==='tournament'?[0,0,0,1,0]:mode==='synergy'?[0,0,0,0,1]:[+$('pairW').value,+$('coverW').value,+$('usageW').value,+$('tourW').value,+$('synW').value];const ev=eventEvidence(p),syn=tactics(p),pref=preference(p);
  // Gradually shift from partner statistics to the marginal value of adding a new member.
  if(mode==='balanced'&&team.length>1){const stage=Math.min(1,(team.length-1)/3);w[0]*=1-.60*stage;w[1]*=1+1.6*stage;w[4]*=1+.65*stage;}
  // Every selected member contributes; reward breadth, never just a single strong pair.
@@ -130,6 +135,12 @@ function rank(p){
  let den=terms.reduce((n,[v,w])=>n+w,0),score=den?terms.reduce((n,[v,w])=>n+v*w,0)/den:0;
  if(mode==='balanced'&&mega(p)&&team.some(mega))score*=.85;
  if(mode==='balanced'&&terrainConflict(p))score*=.70;
+ if(mode==='balanced'&&team.length>=2){
+ const repeated=weather(p)&&team.some(a=>weather(a)===weather(p));if(repeated)score*=.75;
+ // A candidate that adds more defensive pressure than it removes gets a penalty,
+ // strongest when fewer slots are left to repair the team.
+ if(cv.loss>cv.gain)score*=1-Math.min(.35,(cv.loss-cv.gain)*.045*team.length);
+ }
  if(mode==='balanced'&&team.length){const evidence=Math.max(Math.min(1,Math.sqrt((formUsage(p).value||0)/.02)),Math.min(1,(ev.hits||0)/3));const specific=syn.why.some(x=>/合体|フィールド＋|ライジング|＋特性|＋エレクトロ|＋ほろび|＋低速/.test(x));score*=specific?1:(.55+.45*evidence);score=Math.max(0,Math.min(1,score+pref*.15));}
  return {p,a,b,c,ts,st,score,ev,syn,pref,cv,known:den>0,pairCount:observed.length,anchorCount:anchors.length,terrainClash:terrainConflict(p),combined:anchors.some(ambiguousMega)}
 }
