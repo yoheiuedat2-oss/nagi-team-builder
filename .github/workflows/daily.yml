@@ -1,0 +1,65 @@
+name: Daily M-D data and Pages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 21 * * *'
+  push:
+    branches: [main]
+    paths: ['index.html', 'roster.json', 'manifest.json', 'icon.svg', '.github/workflows/daily.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate M-D snapshot
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, pathlib
+          url = 'https://raw.githubusercontent.com/eurekaffeine/pokemon-champions-scraper/gh-pages/battle_meta.json'
+          target = pathlib.Path('stats.json')
+          try:
+              with urllib.request.urlopen(url, timeout=45) as response:
+                  data = json.load(response)
+              assert data['season']['format_code'] == 'gen9championsvgc2026regmd'
+              assert len(data['pokemon_usage']) >= 100
+              assert all(isinstance(x['usage_rate'], (int,float)) and 0 <= x['usage_rate'] <= 1 for x in data['pokemon_usage'])
+              old = json.loads(target.read_text())
+              assert data['updated_at'] >= old['updated_at']
+              target.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+          except Exception as e:
+              print(f'::warning::Retaining previous valid data: {e}')
+          PY
+      - name: Commit updated snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add stats.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh M-D usage data'
+            git push
+          fi
+      - name: Prepare static site
+        run: |
+          mkdir -p site
+          cp index.html roster.json stats.json move-ja.json item-ja.json ability-ja.json manifest.json icon.svg .nojekyll site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
